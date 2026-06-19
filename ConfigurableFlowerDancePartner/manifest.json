@@ -5,5 +5,5 @@
     "Description": "Adjust the number of hearts required to dance with someone at the Flower Dance to whatever amount you want.",
     "UniqueID": "Spiderbuttons.ConfigurableDanceRequirement",
     "EntryDll": "ConfigurableDanceRequirement.dll",
-    "UpdateKeys": []
+    "UpdateKeys": [ "Nexus:47893" ]
 }
