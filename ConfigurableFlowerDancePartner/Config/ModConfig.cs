@@ -7,6 +7,7 @@ namespace ConfigurableDanceRequirement.Config;
 public sealed class ModConfig
 {
     public int PointsRequired { get; set; } = 0;
+    public bool OverrideCustomRequirement { get; set; } = false;
 
     public ModConfig()
     {
@@ -16,6 +17,7 @@ public sealed class ModConfig
     private void Init()
     {
         PointsRequired = 0;
+        OverrideCustomRequirement = false;
     }
 
     public void SetupConfig(IGenericModConfigMenuApi configMenu, IManifest ModManifest, IModHelper Helper)
@@ -36,5 +38,13 @@ public sealed class ModConfig
             min: 0,
             max: 2500,
             formatValue: i => $"{Math.Round(i / 250f, 1)} <");
+
+        configMenu.AddBoolOption(
+            mod: ModManifest,
+            name: i18n.Config_OverrideCustomRequirement_Title,
+            tooltip: i18n.Config_OverrideCustomRequirement_Description,
+            getValue: () => OverrideCustomRequirement,
+            setValue: value => OverrideCustomRequirement = value
+        );
     }
 }

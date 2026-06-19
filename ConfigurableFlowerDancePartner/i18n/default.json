@@ -1,4 +1,7 @@
 ﻿{
   "Config.FriendshipRequired.Title": "Friendship Required",
   "Config.FriendshipRequired.Description": "How many hearts you need with an NPC before they'll accept your dance request.",
+  
+  "Config.OverrideCustomRequirement.Title": "Override Custom Requirement",
+  "Config.OverrideCustomRequirement.Description": "Mod authors may choose to give an NPC a custom heart requirement with this mod. If this setting is enabled, then this mod will ignore those requirements and use the requirement specified in the \"Friendship Required\" setting instead."
 }

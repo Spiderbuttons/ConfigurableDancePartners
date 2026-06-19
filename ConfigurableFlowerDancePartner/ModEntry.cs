@@ -9,12 +9,14 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using ConfigurableDanceRequirement.Helpers;
+using StardewValley.GameData.Characters;
 
 namespace ConfigurableDanceRequirement
 {
     internal sealed class ModEntry : Mod
     {
         internal static IModHelper ModHelper { get; set; } = null!;
+        internal static IManifest Manifest { get; set; } = null!;
         internal static IMonitor ModMonitor { get; set; } = null!;
         internal static ModConfig Config { get; set; } = null!;
         internal static Harmony Harmony { get; set; } = null!;
@@ -23,6 +25,7 @@ namespace ConfigurableDanceRequirement
         {
             i18n.Init(helper.Translation);
             ModHelper = helper;
+            Manifest = ModManifest;
             ModMonitor = Monitor;
             Config = helper.ReadConfig<ModConfig>();
             Harmony = new Harmony(ModManifest.UniqueID);
@@ -34,6 +37,19 @@ namespace ConfigurableDanceRequirement
 
             Helper.Events.Input.ButtonPressed += OnButtonPressed;
             Helper.Events.GameLoop.GameLaunched += OnGameLaunched;
+        }
+
+        public void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
+        {
+            if (e.NameWithoutLocale.IsEquivalentTo("Data/Characters"))
+            {
+                e.Edit(ass =>
+                {
+                    var dict = ass.AsDictionary<string, CharacterData>().Data;
+                    dict["Emily"].CustomFields = new Dictionary<string, string>();
+                    dict["Emily"].CustomFields.Add($"{Manifest.UniqueID}", "1800");
+                });
+            }
         }
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
@@ -48,7 +64,11 @@ namespace ConfigurableDanceRequirement
                     new CodeMatch(OpCodes.Ldc_I4, 1000)
                 ).ThrowIfInvalid($"Unable to find entry point for {nameof(Transpiler)}.");
 
-                matcher.SetInstruction(
+                matcher.SetInstructionAndAdvance(
+                    new CodeInstruction(OpCodes.Ldarg_0)
+                );
+
+                matcher.Insert(
                     new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(ModEntry), nameof(getConfigurableFriendshipRequired)))
                 );
 
@@ -61,8 +81,20 @@ namespace ConfigurableDanceRequirement
             }
         }
 
-        public static int getConfigurableFriendshipRequired()
+        public static int getConfigurableFriendshipRequired(NPC who)
         {
+            if (!Config.OverrideCustomRequirement)
+            {
+                CharacterData data = who.GetData();
+                if (data.CustomFields is not null &&
+                    data.CustomFields.TryGetValue($"{Manifest.UniqueID}", out string? req) &&
+                    int.TryParse(req, out int parsedReq))
+                {
+                    Log.Trace($"{who.Name} has a custom flower dance requirement ({parsedReq}).");
+                    return parsedReq;
+                }
+            }
+
             int required = Config.PointsRequired;
             // Max for romanceables at 9 hearts and 10 hearts is actually 2249 and 2499 respectively, but letting it go to the round number looks nicer in the config.
             if (required is 2500 or 2250) required--;
