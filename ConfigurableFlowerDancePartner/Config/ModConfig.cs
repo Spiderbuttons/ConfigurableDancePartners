@@ -2,7 +2,7 @@
 using GenericModConfigMenu;
 using StardewModdingAPI;
 
-namespace ConfigurableFlowerDancePartner.Config;
+namespace ConfigurableDanceRequirement.Config;
 
 public sealed class ModConfig
 {
@@ -28,13 +28,13 @@ public sealed class ModConfig
 
         configMenu.AddNumberOption(
             mod: ModManifest,
-            name: () => "Friendship Required",
-            tooltip: () => "How many hearts you need with an NPC before they'll accept your dance request.",
+            name: i18n.Config_FriendshipRequired_Title,
+            tooltip: i18n.Config_FriendshipRequired_Description,
             getValue: () => PointsRequired,
             setValue: value => PointsRequired = value,
             interval: 25,
             min: 0,
-            max: 3750,
+            max: 2500,
             formatValue: i => $"{Math.Round(i / 250f, 1)} <");
     }
 }

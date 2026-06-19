@@ -1,3 +1,4 @@
 ﻿{
-  "Key": "Value"
+  "Config.FriendshipRequired.Title": "Friendship Required",
+  "Config.FriendshipRequired.Description": "How many hearts you need with an NPC before they'll accept your dance request.",
 }

@@ -9,7 +9,7 @@ using HarmonyLib;
 // ReSharper disable PossibleMultipleEnumeration
 // ReSharper disable once RedundantArgumentDefaultValue
 
-namespace ConfigurableFlowerDancePartner.Helpers;
+namespace ConfigurableDanceRequirement.Helpers;
 
 public static class Log
 {
