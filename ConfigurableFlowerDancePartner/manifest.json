@@ -1,0 +1,9 @@
+{
+    "Name": "Configurable Flower Dance Partner Requirement",
+    "Author": "Spiderbuttons",
+    "Version": "1.0.0",
+    "Description": "Adjust the number of hearts required to dance with someone at the Flower Dance to whatever amount you want.",
+    "UniqueID": "Spiderbuttons.ConfigurableFlowerDancePartnerRequirement",
+    "EntryDll": "ConfigurableFlowerDancePartnerRequirement.dll",
+    "UpdateKeys": []
+}
