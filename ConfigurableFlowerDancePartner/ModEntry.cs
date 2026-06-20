@@ -39,19 +39,6 @@ namespace ConfigurableDanceRequirement
             Helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         }
 
-        public void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
-        {
-            if (e.NameWithoutLocale.IsEquivalentTo("Data/Characters"))
-            {
-                e.Edit(ass =>
-                {
-                    var dict = ass.AsDictionary<string, CharacterData>().Data;
-                    dict["Emily"].CustomFields = new Dictionary<string, string>();
-                    dict["Emily"].CustomFields.Add($"{Manifest.UniqueID}", "1800");
-                });
-            }
-        }
-
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator il)
         {
             var codeInstructions = instructions.ToList();
@@ -65,7 +52,7 @@ namespace ConfigurableDanceRequirement
                 ).ThrowIfInvalid($"Unable to find entry point for {nameof(Transpiler)}.");
 
                 matcher.SetInstructionAndAdvance(
-                    new CodeInstruction(OpCodes.Ldarg_0)
+                    new CodeInstruction(OpCodes.Ldarg_1)
                 );
 
                 matcher.Insert(
@@ -85,8 +72,8 @@ namespace ConfigurableDanceRequirement
         {
             if (!Config.OverrideCustomRequirement)
             {
-                CharacterData data = who.GetData();
-                if (data.CustomFields is not null &&
+                CharacterData? data = who.GetData();
+                if (data?.CustomFields is not null &&
                     data.CustomFields.TryGetValue($"{Manifest.UniqueID}", out string? req) &&
                     int.TryParse(req, out int parsedReq))
                 {
