@@ -92,6 +92,21 @@ namespace ConfigurableDanceRequirement
         {
             var configMenu = Helper.ModRegistry.GetApi<IGenericModConfigMenuApi>("spacechase0.GenericModConfigMenu");
             if (configMenu != null) Config.SetupConfig(configMenu, ModManifest, Helper);
+
+            if (ModHelper.ModRegistry.IsLoaded("pneuma163.FlowerDancePartnerIdentifier"))
+            {
+                try
+                {
+                    Harmony.Patch(
+                        original: AccessTools.Method("FlowerDancePartnerIdentifier.ModEntry:WillDance"),
+                        transpiler: new HarmonyMethod(typeof(ModEntry), nameof(Transpiler))
+                    );
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"Failed to patch Flower Dance Partner Identifier: {ex}");
+                }
+            }
         }
 
         private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
